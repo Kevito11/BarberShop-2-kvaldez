@@ -231,21 +231,43 @@ main {
 .service-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  align-items: flex-end;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
 }
 
-.service-top h3 {
+.service-top::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  border-bottom: 2px dotted rgba(212, 175, 55, 0.4);
+  z-index: 0;
+}
+
+.service-name {
   font-size: 1.2rem;
   color: white;
+  background-color: var(--color-surface);
+  padding-right: 15px;
+  z-index: 1;
+  position: relative;
+  margin: 0;
 }
 
-.price {
+.service-price {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   color: var(--color-primary);
+  background-color: var(--color-surface);
+  padding-left: 15px;
+  z-index: 1;
+  position: relative;
+  font-weight: bold;
 }
 
 /* Contact */
@@ -285,7 +307,7 @@ main {
 /* Gallery Collage */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   grid-auto-flow: dense;
   gap: 0.5rem;
   padding: 1rem 0;
@@ -308,9 +330,58 @@ main {
 }
 
 @media (max-width: 768px) {
+
+  /* Transforma el grid en un carrusel horizontal o "roll" */
+  .gallery-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 2rem;
+    /* Espacio para el scroll horizontal si existe visible */
+    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    /* Centrar verticalmente */
+    width: 100vw;
+    /* Aseguramos abarcar toda la pantalla */
+    margin-left: calc(-50vw + 50%);
+    /* Truco para salir del contenedor central en todas las direcciones hacia los bordes */
+    padding-left: 1rem;
+    /* Scroll padding simulado */
+    padding-right: 1rem;
+    height: auto;
+    /* Para encajar imágenes cuadradas que puedan medir mucho */
+  }
+
+  /* Ocultar scrollbar si deseado, o dejarla fina */
+  .gallery-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .gallery-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+
+  .gallery-grid::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary);
+    border-radius: 4px;
+  }
+
+  .gallery-item {
+    flex: 0 0 calc(100vw - 2rem);
+    /* Ocupa la pantalla restándole los márgenes visuales */
+    height: auto;
+    aspect-ratio: 1 / 1.45;
+    /* Creció un 45% más alto respecto a ser cuadrado, haciéndolo notoriamente más grande */
+    scroll-snap-align: center;
+  }
+
   .gallery-item-large {
-    grid-column: span 1;
-    grid-row: span 1;
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
@@ -513,6 +584,64 @@ main {
 .help-button.active {
   background-color: white;
   color: var(--color-bg);
+}
+
+/* Beauty Button (All Devices) */
+.beauty-button-container {
+  display: flex;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2000;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.beauty-btn {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #E1306C; /* Instagram/Beauty Pink */
+  color: white;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(225, 48, 108, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+}
+
+.beauty-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(225, 48, 108, 0.6);
+}
+
+.beauty-popover {
+  background-color: white;
+  color: var(--color-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  width: 280px;
+  max-width: calc(100vw - 4rem);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  position: relative;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transform-origin: bottom right;
+}
+
+.beauty-arrow {
+  position: absolute;
+  bottom: -6px;
+  right: 1.5rem;
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  transform: rotate(45deg);
 }
 
 .help-popover {

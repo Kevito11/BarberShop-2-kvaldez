@@ -10,11 +10,7 @@ const links = [
     { name: 'CONTACTO', path: '/#contacto' },
 ];
 
-interface NavbarProps {
-    onOpenBooking: () => void;
-}
-
-export default function Navbar({ onOpenBooking }: NavbarProps) {
+export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const navigate = useNavigate();
@@ -75,13 +71,15 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                             {link.name}
                         </Link>
                     ))}
-                    <button
+                    <a
                         className="btn btn-primary"
-                        style={{ padding: '0.5rem 1.5rem', fontSize: '0.9rem' }}
-                        onClick={onOpenBooking}
+                        style={{ padding: '0.5rem 1.5rem', fontSize: '0.9rem', textDecoration: 'none' }}
+                        href="https://widget.treatwell.es/establecimiento/tigre-barbershop/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                     >
                         RESERVAR CITA
-                    </button>
+                    </a>
                 </div>
 
                 <div className="mobile-toggle">
@@ -109,11 +107,10 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                                 {link.name}
                             </Link>
                         ))}
-                        <button
-                            onClick={() => {
-                                setIsOpen(false);
-                                onOpenBooking();
-                            }}
+                        <a
+                            href="https://widget.treatwell.es/establecimiento/tigre-barbershop/"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="mobile-link"
                             style={{
                                 color: 'var(--color-primary)',
@@ -122,11 +119,14 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                                 border: 'none',
                                 width: '100%',
                                 cursor: 'pointer',
-                                fontSize: '1rem'
+                                fontSize: '1rem',
+                                textDecoration: 'none',
+                                display: 'block'
                             }}
+                            onClick={() => setIsOpen(false)}
                         >
                             RESERVAR AHORA
-                        </button>
+                        </a>
                     </motion.div>
                 )}
             </AnimatePresence>
