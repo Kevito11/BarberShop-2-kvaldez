@@ -1,11 +1,9 @@
 import { motion } from 'framer-motion';
-import heroBg from '../assets/hero_bg.png';
 
 export default function Hero() {
     return (
         <section className="hero">
-            <div className="hero-overlay"></div>
-            <img src={heroBg} alt="Barbershop Interior" className="hero-bg" />
+            <div className="hero-overlay" style={{ opacity: 0.8 }}></div>
 
             <div className="container hero-content">
                 <motion.h1

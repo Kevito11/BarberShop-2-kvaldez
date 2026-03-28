@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import logoImg from '../assets/Logo.png';
 
 const links = [
     { name: 'INICIO', path: '/' },
@@ -56,8 +57,8 @@ export default function Navbar() {
     return (
         <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-container">
-                <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-                    <h3 className="text-2xl font-bold tracking-wider text-[var(--color-primary)]">TIGRE BARBERSHOP</h3>
+                <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                    <img src={logoImg} alt="Tigre Barbershop" style={{ height: '60px', width: 'auto' }} />
                 </div>
 
                 <div className="desktop-menu" style={{ alignItems: 'center' }}>

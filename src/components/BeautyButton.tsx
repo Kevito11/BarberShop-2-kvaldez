@@ -1,14 +1,25 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaSpa } from 'react-icons/fa';
+import { FaSpa, FaTimes } from 'react-icons/fa';
 
 export default function BeautyButton() {
     const [isHovered, setIsHovered] = useState(false);
+    const [isAutoOpen, setIsAutoOpen] = useState(false);
     const timerRef = useRef<number | null>(null);
 
-    // Limpieza de timer on unmount
+    // Limpieza de timer on unmount y disparadores visuales automáticos
     useEffect(() => {
+        const timer1 = window.setTimeout(() => {
+            setIsAutoOpen(true);
+        }, 5000);
+
+        const timer2 = window.setTimeout(() => {
+            setIsAutoOpen(true);
+        }, 65000);
+
         return () => {
+            window.clearTimeout(timer1);
+            window.clearTimeout(timer2);
             if (timerRef.current) window.clearTimeout(timerRef.current);
         };
     }, []);
@@ -55,15 +66,28 @@ export default function BeautyButton() {
             }}
         >
             <AnimatePresence>
-                {isHovered && (
+                {(isHovered || isAutoOpen) && (
                     <motion.div
                         className="beauty-popover"
                         initial={{ opacity: 0, scale: 0.8, x: -10 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         exit={{ opacity: 0, scale: 0.8, x: -10 }}
                         transition={{ duration: 0.2 }}
+                        style={{ position: 'relative' }}
                     >
-                        <p style={{ margin: 0, fontSize: '0.95rem', color: '#121212', fontWeight: 500 }}>
+                        <button 
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                e.preventDefault();
+                                setIsAutoOpen(false);
+                                setIsHovered(false);
+                            }}
+                            style={{ position: 'absolute', top: '8px', right: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#999', padding: '0px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                            aria-label="Cerrar"
+                        >
+                            <FaTimes />
+                        </button>
+                        <p style={{ margin: 0, fontSize: '0.95rem', color: '#121212', fontWeight: 500, paddingRight: '15px' }}>
                             <strong style={{ color: '#E1306C', display: 'block', marginBottom: '4px' }}>TIGRE BEAUTY CONCEPT</strong>
                             ¿Buscas estética femenina? Visita nuestro espacio exclusivo enfocado en el cuidado y limpieza de las uñas para mujeres.
                         </p>
