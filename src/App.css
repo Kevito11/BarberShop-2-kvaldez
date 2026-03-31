@@ -28,7 +28,7 @@ main::before {
   background-position: center;
   background-repeat: no-repeat;
   background-size: 60%; /* Más pequeño en general */
-  opacity: 0.25; /* Más claro/visible */
+  opacity: 0.1; /* Más claro/sutil */
   filter: blur(2px); /* Menos difuminado */
   pointer-events: none;
   z-index: -1;
@@ -215,9 +215,25 @@ main::before {
   letter-spacing: 2px;
 }
 
+.hero-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-logo {
+  max-width: 280px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
 @media (min-width: 768px) {
   .hero h1 {
     font-size: 5rem;
+  }
+  .hero-logo {
+    max-width: 400px;
   }
 }
 
